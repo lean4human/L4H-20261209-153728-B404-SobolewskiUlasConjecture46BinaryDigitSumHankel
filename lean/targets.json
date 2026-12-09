@@ -9,5 +9,34 @@
   "harness_revision": "3c7feca4c5b3db77c2eb837228d8c3240ce17095",
   "repository": "lean4human/L4H-20261209-153728-B404-SobolewskiUlasConjecture46BinaryDigitSumHankel",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $s_2(u)$ be the sum of the binary digits of the nonnegative integer $u$. For $n\\ge 1$ define\n\n$$\nH(n,1)=\\det\\bigl[s_2(i+j)\\bigr]_{0\\le i,j<n}.\n$$\n\nFor every fixed integer $k\\ge 0$, the conjecture asserts that there are integers $m_0=m_0(k)\\ge 0$ and $r=r(k)\\ge 0$, a sign $\\varepsilon_k\\in\\{-1,1\\}$, a polynomial $P_k\\in\\mathbb Q[X]$, and a constant $c_k\\in\\mathbb Q$ such that for every integer $m\\ge m_0$,\n\n$$\nH(2^m+k,1)=\n\\varepsilon_k P_k(2^m)\n\\left(c_k+\\sum_{j=1}^{m-r(k)}\\frac{2^{j-1}}{2^j-1}\\right)\n\\prod_{j=1}^{m-r(k)}(2^j-1)^{\\,2^{m-r(k)-j}} .\n$$\n\nThe authors also state that $P_k(2^m)$ and $r(k)$ are determined by the binary expansion of $k$ and the branches encountered when repeatedly applying Theorem 4.2. The source leaves the rule for extracting these parameters unspecified. The Lean target is the displayed identity with its existential quantifiers.",
+          "title": "Sobolewski–Ulas Conjecture 4.6 on binary digit-sum Hankel determinants of order 2ᵐ + k",
+          "value": "The formula would give an exact description of the determinants along every family of orders $2^m+k$ with $k$ fixed. It would express the dependence on $k$ through fixed parameters and a rational polynomial while retaining the same sum and product for all offsets."
+        },
+        "zh": {
+          "statement": "设 $s_2(u)$ 为非负整数 $u$ 的二进制数位和。对 $n\\ge 1$，定义\n\n$$\nH(n,1)=\\det\\bigl[s_2(i+j)\\bigr]_{0\\le i,j<n}.\n$$\n\n猜想断言，对每个固定的整数 $k\\ge 0$，存在整数 $m_0=m_0(k)\\ge 0$ 和 $r=r(k)\\ge 0$、符号 $\\varepsilon_k\\in\\{-1,1\\}$、多项式 $P_k\\in\\mathbb Q[X]$ 以及常数 $c_k\\in\\mathbb Q$，使每个整数 $m\\ge m_0$ 都满足\n\n$$\nH(2^m+k,1)=\n\\varepsilon_k P_k(2^m)\n\\left(c_k+\\sum_{j=1}^{m-r(k)}\\frac{2^{j-1}}{2^j-1}\\right)\n\\prod_{j=1}^{m-r(k)}(2^j-1)^{\\,2^{m-r(k)-j}} .\n$$\n\n作者还指出，$P_k(2^m)$ 和 $r(k)$ 由 $k$ 的二进制展开和反复应用定理 4.2 时经过的递推分支确定。原文留待确定的是从这些数据提取参数的具体规则。Lean 目标为上式及其存在量词。",
+          "title": "Sobolewski–Ulas 猜想 4.6：阶数为 2ᵐ + k 的二进制数位和 Hankel 行列式",
+          "value": "该等式将精确刻画每个固定偏移 $k$ 的阶数族 $2^m+k$ 所对应的行列式。各偏移共用同一种求和与乘积结构，对 $k$ 的依赖体现在固定参数和有理系数多项式中。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Bartosz Sobolewski",
+          "Maciej Ulas"
+        ],
+        "locator": "§4.2, printed and PDF pp. 18–19, Conjecture 4.6 and its continuation on p. 19.",
+        "path": "README.md",
+        "prior_credit": "Sobolewski and Ulas give a two-branch recurrence for the weighted determinants in Theorem 4.2 and its polynomial-weight specialization in Proposition 4.3. Proposition 4.5 proves the conjecture for k = 0 and k = 1, both with m₀ = 2, r = 0 and P = 1. The two cases respectively have (ε, c) = (1, 0) and (−1, 1). Its formula for 2ᵐ − 1 lies outside the conjecture’s k ≥ 0 range.",
+        "revision": "17c78d8c465f34568fd63bf579f0bda167a6930d",
+        "sha256": "c44f3e54bb2dfe829cf1f9b12079ea1d857b53014bcfa8da43be495e26226149"
+      },
+      "state": "preparing",
+      "target_digest": "a2e0329a4922338cb2e18851e999c4feed77ad0a0ce8df08a8e1a254c8dac777"
+    }
+  }
 }
