@@ -24,6 +24,30 @@
           "value": "该等式将精确刻画每个固定偏移 $k$ 的阶数族 $2^m+k$ 所对应的行列式。各偏移共用同一种求和与乘积结构，对 $k$ 的依赖体现在固定参数和有理系数多项式中。"
         }
       },
+      "review": {
+        "boundary_cases": "The condition r≤m₀ makes every m−r used in the eventual identity a natural number. Finset.Icc 1 length gives the source's inclusive bounds, with an empty sum and product when the length is zero.",
+        "correspondence": {
+          "conclusion": "For every natural m with m₀≤m, the determinant at order 2^m+k equals the signed polynomial, rational sum, and product expression.",
+          "correspondence": "binaryDigitSum46 uses Nat.digits 2 and a sum, Matrix.det uses Fin n indices, and all displayed arithmetic is coerced or defined in ℚ.",
+          "definitions": "The paper's s₂ is the sum of binary digits, and its H(n,1) is the determinant of entries s₂(i+j) for indices from zero through n−1.",
+          "hypotheses": "The witnesses m₀, r, ε, P, and c are chosen after k is fixed, with m₀ and r nonnegative and ε restricted to the two signs.",
+          "reviewer": "site-review-WSFc09x-PoryEVtUNbMkSIvyL7f1f8J6NfIauZ2mtSQ",
+          "scope": "The Lean target formalizes the displayed Conjecture 4.6 identity and its quantifiers. The branch-based parameter recipe remains an explicitly unformalized source continuation.",
+          "source_statement": "Conjecture 4.6 states an eventual identity for the ordinary binary digit-sum Hankel determinant along every fixed offset k≥0."
+        },
+        "dependencies": "The paper motivates the conjecture from the two branches of Theorem 4.2 and Proposition 4.3. Proposition 4.5 supplies only the two initial offsets and does not establish the all-k assertion recorded by the target.",
+        "domains": "The source uses nonnegative integers for digit arguments, matrix orders, k, m, m₀, and r, rational coefficients for ε and c, and a polynomial in ℚ[X]. The target uses the corresponding ℕ, ℚ, Polynomial ℚ, and Fin n domains.",
+        "evidence": {
+          "audit_sha256": "4c993effaddfdfc3aa2cd41d87f07b95ddd778884a73e05f176ec0387d9eaf03",
+          "owner_pull_request": 1,
+          "proposal_sha256": "c3726fda6db4af5ce07f857261b2a593d2ccaa13407c7771c00038ee7f1423e0"
+        },
+        "nonvacuity": "The source proves the k=0 and k=1 instances in Proposition 4.5 for all m≥2, so the target's eventual range has concrete nonvacuous examples even though Conjecture 4.6 remains open in general.",
+        "preparer": "site-publication-17c78d8c465f34568fd63bf579f0bda167a6930d",
+        "reviewer": "site-review-WSFc09x-PoryEVtUNbMkSIvyL7f1f8J6NfIauZ2mtSQ",
+        "source_sha256": "c44f3e54bb2dfe829cf1f9b12079ea1d857b53014bcfa8da43be495e26226149",
+        "target_digest": "a2e0329a4922338cb2e18851e999c4feed77ad0a0ce8df08a8e1a254c8dac777"
+      },
       "source": {
         "authors": [
           "Bartosz Sobolewski",
@@ -35,7 +59,7 @@
         "revision": "17c78d8c465f34568fd63bf579f0bda167a6930d",
         "sha256": "c44f3e54bb2dfe829cf1f9b12079ea1d857b53014bcfa8da43be495e26226149"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "a2e0329a4922338cb2e18851e999c4feed77ad0a0ce8df08a8e1a254c8dac777"
     }
   }

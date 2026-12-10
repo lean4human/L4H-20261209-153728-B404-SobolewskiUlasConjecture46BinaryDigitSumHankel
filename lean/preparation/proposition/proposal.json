@@ -1,0 +1,100 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $s_2(u)$ be the sum of the binary digits of the nonnegative integer $u$. For $n\\ge 1$ define\n\n$$\nH(n,1)=\\det\\bigl[s_2(i+j)\\bigr]_{0\\le i,j<n}.\n$$",
+      "id": "definitions",
+      "lean_fragment": "def binaryDigitSum46 (n : ℕ) : ℕ :=\n  (Nat.digits 2 n).sum",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every fixed integer $k\\ge 0$, the conjecture asserts that there are integers $m_0=m_0(k)\\ge 0$ and $r=r(k)\\ge 0$, a sign $\\varepsilon_k\\in\\{-1,1\\}$, a polynomial $P_k\\in\\mathbb Q[X]$, and a constant $c_k\\in\\mathbb Q$ such that for every integer $m\\ge m_0$",
+      "id": "quantifiers",
+      "lean_fragment": "∀ k : ℕ, ∃ (m₀ r : ℕ) (ε : ℚ) (P : Polynomial ℚ) (c : ℚ),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\nH(2^m+k,1)=\n\\varepsilon_k P_k(2^m)\n\\left(c_k+\\sum_{j=1}^{m-r(k)}\\frac{2^{j-1}}{2^j-1}\\right)\n\\prod_{j=1}^{m-r(k)}(2^j-1)^{\\,2^{m-r(k)-j}} .\n$$",
+      "id": "identity",
+      "lean_fragment": "binaryDigitSumHankel46 (2 ^ m + k) =\n          ε * P.eval ((2 : ℚ) ^ m) * (c + hankelSum46 (m - r)) * hankelProduct46 (m - r)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The threshold $m_0$ may be enlarged to ensure $m_0\\ge r$, so $m-r$ is nonnegative on the stated range. The empty sum is $0$ and the empty product is $1$.",
+      "id": "boundary-and-sign",
+      "lean_fragment": "r ≤ m₀ ∧ (ε = 1 ∨ ε = -1) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The authors also state that $P_k(2^m)$ and $r(k)$ are determined by the binary expansion of $k$ and the branches encountered when repeatedly applying Theorem 4.2. The source leaves the rule for extracting these parameters unspecified. The Lean target is the displayed identity with its existential quantifiers.",
+      "id": "branch-continuation",
+      "lean_fragment": "(P : Polynomial ℚ) (c : ℚ),",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-17c78d8c465f34568fd63bf579f0bda167a6930d",
+  "reading": {
+    "en": {
+      "contribution": "The English statement maps the source determinant to binaryDigitSumHankel46 over ℚ, keeps k fixed before choosing witnesses, and requires the equality for every m at or above m₀. The source continuation about binary branches is recorded as contextual scope because no extraction rule is defined.",
+      "credit": "The source and original conjecture are credited to Bartosz Sobolewski and Maciej Ulas, Hankel Determinants of Weighted Binary Sums of Digits, arXiv:2607.09376v1, §4.2, printed and PDF pages 18–19. Proposition 4.5 is credited only for its k=0 and k=1 partial cases.",
+      "motivation": "The English reading preserves the source definition and the fixed-offset quantifiers. The decoded display equation is $$H(2^m+k,1)=\\varepsilon_k P_k(2^m)\\left(c_k+\\sum_{j=1}^{m-r(k)}\\frac{2^{j-1}}{2^j-1}\\right)\\prod_{j=1}^{m-r(k)}(2^j-1)^{\\,2^{m-r(k)-j}} .$$ The delimiters and commands are balanced.",
+      "statement": "Let $s_2(u)$ be the sum of the binary digits of the nonnegative integer $u$. For $n\\ge 1$ define\n\n$$\nH(n,1)=\\det\\bigl[s_2(i+j)\\bigr]_{0\\le i,j<n}.\n$$\n\nFor every fixed integer $k\\ge 0$, the conjecture asserts that there are integers $m_0=m_0(k)\\ge 0$ and $r=r(k)\\ge 0$, a sign $\\varepsilon_k\\in\\{-1,1\\}$, a polynomial $P_k\\in\\mathbb Q[X]$, and a constant $c_k\\in\\mathbb Q$ such that for every integer $m\\ge m_0$,\n\n$$\nH(2^m+k,1)=\n\\varepsilon_k P_k(2^m)\n\\left(c_k+\\sum_{j=1}^{m-r(k)}\\frac{2^{j-1}}{2^j-1}\\right)\n\\prod_{j=1}^{m-r(k)}(2^j-1)^{\\,2^{m-r(k)-j}} .\n$$\n\nThe authors also state that $P_k(2^m)$ and $r(k)$ are determined by the binary expansion of $k$ and the branches encountered when repeatedly applying Theorem 4.2. The source leaves the rule for extracting these parameters unspecified. The Lean target is the displayed identity with its existential quantifiers.",
+      "title": "Sobolewski–Ulas Conjecture 4.6 on binary digit-sum Hankel determinants of order 2ᵐ + k"
+    },
+    "zh": {
+      "contribution": "中文陈述把论文行列式对应到 ℚ 上的 binaryDigitSumHankel46，先固定 k 再选取见证，并要求所有 m≥m₀ 成立。关于二进制分支的续文只作为范围说明，因为原文没有给出参数提取规则。",
+      "credit": "题源及原始猜想归于 Bartosz Sobolewski 和 Maciej Ulas 的《Hankel Determinants of Weighted Binary Sums of Digits》，arXiv:2607.09376v1，第 4.2 节、印刷及 PDF 第 18–19 页。命题 4.5 只归功于其中 k=0 和 k=1 的部分结果。",
+      "motivation": "中文题面保留原文定义和固定偏移的量词。解码后的独立公式为 $$H(2^m+k,1)=\\varepsilon_k P_k(2^m)\\left(c_k+\\sum_{j=1}^{m-r(k)}\\frac{2^{j-1}}{2^j-1}\\right)\\prod_{j=1}^{m-r(k)}(2^j-1)^{\\,2^{m-r(k)-j}} .$$ 定界符成对，命令和上下标均可解析。",
+      "statement": "设 $s_2(u)$ 为非负整数 $u$ 的二进制数位和。对 $n\\ge 1$，定义\n\n$$\nH(n,1)=\\det\\bigl[s_2(i+j)\\bigr]_{0\\le i,j<n}.\n$$\n\n猜想断言，对每个固定的整数 $k\\ge 0$，存在整数 $m_0=m_0(k)\\ge 0$ 和 $r=r(k)\\ge 0$、符号 $\\varepsilon_k\\in\\{-1,1\\}$、多项式 $P_k\\in\\mathbb Q[X]$ 以及常数 $c_k\\in\\mathbb Q$，使每个整数 $m\\ge m_0$ 都满足\n\n$$\nH(2^m+k,1)=\n\\varepsilon_k P_k(2^m)\n\\left(c_k+\\sum_{j=1}^{m-r(k)}\\frac{2^{j-1}}{2^j-1}\\right)\n\\prod_{j=1}^{m-r(k)}(2^j-1)^{\\,2^{m-r(k)-j}} .\n$$\n\n作者还指出，$P_k(2^m)$ 和 $r(k)$ 由 $k$ 的二进制展开和反复应用定理 4.2 时经过的递推分支确定。原文留待确定的是从这些数据提取参数的具体规则。Lean 目标为上式及其存在量词。",
+      "title": "Sobolewski–Ulas 猜想 4.6：阶数为 2ᵐ + k 的二进制数位和 Hankel 行列式"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-153728-B404-SobolewskiUlasConjecture46BinaryDigitSumHankel",
+  "review_scope": {
+    "boundary_cases": "The condition r≤m₀ makes every m−r used in the eventual identity a natural number. Finset.Icc 1 length gives the source's inclusive bounds, with an empty sum and product when the length is zero.",
+    "correspondence": {
+      "conclusion": "For every natural m with m₀≤m, the determinant at order 2^m+k equals the signed polynomial, rational sum, and product expression.",
+      "correspondence": "binaryDigitSum46 uses Nat.digits 2 and a sum, Matrix.det uses Fin n indices, and all displayed arithmetic is coerced or defined in ℚ.",
+      "definitions": "The paper's s₂ is the sum of binary digits, and its H(n,1) is the determinant of entries s₂(i+j) for indices from zero through n−1.",
+      "hypotheses": "The witnesses m₀, r, ε, P, and c are chosen after k is fixed, with m₀ and r nonnegative and ε restricted to the two signs.",
+      "reviewer": "site-review-WSFc09x-PoryEVtUNbMkSIvyL7f1f8J6NfIauZ2mtSQ",
+      "scope": "The Lean target formalizes the displayed Conjecture 4.6 identity and its quantifiers. The branch-based parameter recipe remains an explicitly unformalized source continuation.",
+      "source_statement": "Conjecture 4.6 states an eventual identity for the ordinary binary digit-sum Hankel determinant along every fixed offset k≥0."
+    },
+    "dependencies": "The paper motivates the conjecture from the two branches of Theorem 4.2 and Proposition 4.3. Proposition 4.5 supplies only the two initial offsets and does not establish the all-k assertion recorded by the target.",
+    "domains": "The source uses nonnegative integers for digit arguments, matrix orders, k, m, m₀, and r, rational coefficients for ε and c, and a polynomial in ℚ[X]. The target uses the corresponding ℕ, ℚ, Polynomial ℚ, and Fin n domains.",
+    "nonvacuity": "The source proves the k=0 and k=1 instances in Proposition 4.5 for all m≥2, so the target's eventual range has concrete nonvacuous examples even though Conjecture 4.6 remains open in general.",
+    "preparer": "site-publication-17c78d8c465f34568fd63bf579f0bda167a6930d",
+    "reviewer": "site-review-WSFc09x-PoryEVtUNbMkSIvyL7f1f8J6NfIauZ2mtSQ",
+    "source_sha256": "c44f3e54bb2dfe829cf1f9b12079ea1d857b53014bcfa8da43be495e26226149",
+    "target_digest": "a2e0329a4922338cb2e18851e999c4feed77ad0a0ce8df08a8e1a254c8dac777"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Bartosz Sobolewski",
+      "Maciej Ulas"
+    ],
+    "locator": "§4.2, printed and PDF pp. 18–19, Conjecture 4.6 and its continuation on p. 19.",
+    "path": "README.md",
+    "prior_credit": "Sobolewski and Ulas give a two-branch recurrence for the weighted determinants in Theorem 4.2 and its polynomial-weight specialization in Proposition 4.3. Proposition 4.5 proves the conjecture for k = 0 and k = 1, both with m₀ = 2, r = 0 and P = 1. The two cases respectively have (ε, c) = (1, 0) and (−1, 1). Its formula for 2ᵐ − 1 lies outside the conjecture’s k ≥ 0 range.",
+    "revision": "17c78d8c465f34568fd63bf579f0bda167a6930d",
+    "sha256": "c44f3e54bb2dfe829cf1f9b12079ea1d857b53014bcfa8da43be495e26226149"
+  },
+  "source_digest": "c44f3e54bb2dfe829cf1f9b12079ea1d857b53014bcfa8da43be495e26226149",
+  "sources": {
+    "README.md": {
+      "sha256": "c44f3e54bb2dfe829cf1f9b12079ea1d857b53014bcfa8da43be495e26226149"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators\n\n/-- The number of ones in the binary expansion of n. -/\ndef binaryDigitSum46 (n : ℕ) : ℕ :=\n  (Nat.digits 2 n).sum\n\n/-- The Hankel determinant of order n for the binary digit sum. -/\nnoncomputable def binaryDigitSumHankel46 (n : ℕ) : ℚ :=\n  Matrix.det (Matrix.of fun i j : Fin n => (binaryDigitSum46 (i.val + j.val) : ℚ))\n\ndef hankelSum46 (length : ℕ) : ℚ :=\n  ∑ j ∈ Finset.Icc 1 length, (2 : ℚ) ^ (j - 1) / ((2 : ℚ) ^ j - 1)\n\ndef hankelProduct46 (length : ℕ) : ℚ :=\n  ∏ j ∈ Finset.Icc 1 length, ((2 : ℚ) ^ j - 1) ^ ((2 : ℕ) ^ (length - j))\n\ndef wishpool_target_prop : Prop :=\n  ∀ k : ℕ, ∃ (m₀ r : ℕ) (ε : ℚ) (P : Polynomial ℚ) (c : ℚ),\n    r ≤ m₀ ∧ (ε = 1 ∨ ε = -1) ∧\n      ∀ m : ℕ, m₀ ≤ m →\n        binaryDigitSumHankel46 (2 ^ m + k) =\n          ε * P.eval ((2 : ℚ) ^ m) * (c + hankelSum46 (m - r)) * hankelProduct46 (m - r)\n",
+    "state": "preparing",
+    "target_digest": "a2e0329a4922338cb2e18851e999c4feed77ad0a0ce8df08a8e1a254c8dac777"
+  },
+  "target_id": "proposition"
+}
